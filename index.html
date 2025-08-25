@@ -1,48 +1,125 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Felicidades Shey 💌</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta para Shey</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #fdf6f9;
+      overflow-x: hidden;
+    }
+    .envelope {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: 100px auto;
+      background: #ff8fab;
+      border-radius: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .envelope:before, .envelope:after {
+      content: "";
+      position: absolute;
+      border-style: solid;
+      border-width: 100px 150px;
+      border-color: transparent transparent #ff8fab transparent;
+      top: -200px;
+      left: 0;
+      right: 0;
+      margin: auto;
+    }
+    .envelope.open .letter {
+      top: -220px;
+    }
+    .letter {
+      position: absolute;
+      width: 260px;
+      height: 180px;
+      background: #fff;
+      top: 10px;
+      left: 20px;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: center;
+      line-height: 1.4em;
+      transition: top 1s;
+      overflow: hidden;
+    }
+    .letter h2 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #e63946;
+    }
+    .letter p {
+      font-size: 0.9em;
+      color: #333;
+    }
+    .bears {
+      margin-top: 15px;
+    }
+    .bears img {
+      width: 60px;
+      margin: 0 5px;
+    }
+    /* Confeti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(100vh);}
+    }
+  </style>
 </head>
 <body>
 
-<main class="main-content">
-    <h1>¡Felicidades Shey! 🎓💖</h1>
-
-    <div class="contenedor">
-        <div class="envoltura-sobre">
-            <div class="sobre"></div>
-            <div class="solapa solapa-superior"></div>
-            <div class="solapa solapa-derecha"></div>
-            <div class="solapa solapa-izquierda"></div>
-            <div class="corazon"></div>
-
-            <div class="carta">
-                <div class="contenido">
-                    <span class="fecha">Hoy, un día inolvidable</span>
-                    <p class="saludo">Mi querida Shey,</p>
-                    <p class="cuerpo">
-                        ¡Felicidades por tu graduación en Gerencia y Administración de Empresas! 🎓✨
-                        Todo tu esfuerzo y dedicación han dado frutos, y estoy muy orgulloso de ti.
-                    </p>
-                    <p class="cuerpo">
-                        Que este sea el inicio de un futuro lleno de éxitos, alegría y momentos inolvidables. ¡Eres la mejor amiga del mundo! 💖
-                    </p>
-
-                    <div class="ositos">
-                        <img class="osito osito-macho" src="https://i.imgur.com/2sWZrQk.png" alt="Osito Paublo">
-                        <img class="osito osito-hembra" src="https://i.imgur.com/lcy6U2Y.png" alt="Osita Shey">
-                    </div>
-
-                    <p class="firma">Con todo mi cariño,<br>Paublo</p>
-                </div>
-            </div>
-        </div>
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="letter">
+      <h2>¡Felicidades Shey!</h2>
+      <p>
+        Estoy muy orgulloso de ti por tu graduación en Gerencia y Administración de Empresas.  
+        Te lo mereces por todo tu esfuerzo y dedicación.  
+        Gracias por ser la mejor amiga del mundo.  
+      </p>
+      <p>Con cariño,<br><b>Paublo</b></p>
+      <div class="bears">
+        <img src="https://i.ibb.co/6FjZykd/bear-boy.png" alt="Osito">
+        <img src="https://i.ibb.co/kKZjqgR/bear-girl.png" alt="Osita">
+      </div>
     </div>
-</main>
+  </div>
 
-<script src="script.js"></script>
+  <script>
+    function openEnvelope() {
+      document.querySelector('.envelope').classList.toggle('open');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        let confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = getRandomColor();
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function getRandomColor() {
+      let colors = ["#ff0", "#f0f", "#0ff", "#ff6347", "#3cb371", "#1e90ff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
 </body>
 </html>
